@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学生作业管理系统</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-top">
+                <h1>📚 学生作业管理系统</h1>
+                <button id="themeToggle" class="theme-toggle">🌙</button>
+            </div>
+            <p class="subtitle">高效管理您的学习任务</p>
+        </header>
+
+        <div class="stats-section">
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="totalCount">0</div>
+                    <div class="stat-label">总作业</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="completedCount">0</div>
+                    <div class="stat-label">已完成</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📈</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="completionRate">0%</div>
+                    <div class="stat-label">完成率</div>
+                </div>
+            </div>
+            <div class="stat-card today">
+                <div class="stat-icon">📅</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="todayCount">0</div>
+                    <div class="stat-label">今日待完成</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="search-section">
+            <input type="text" id="searchInput" placeholder="🔍 搜索作业标题或描述...">
+        </div>
+
+        <div class="add-task-section">
+            <h2>添加新作业</h2>
+            <form id="taskForm">
+                <div class="form-group">
+                    <label for="taskTitle">作业标题</label>
+                    <input type="text" id="taskTitle" placeholder="请输入作业标题" required>
+                </div>
+                <div class="form-group">
+                    <label for="taskDesc">作业描述</label>
+                    <textarea id="taskDesc" placeholder="请输入作业描述"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="taskDate">截止日期</label>
+                    <input type="date" id="taskDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="taskCategory">分类</label>
+                    <select id="taskCategory">
+                        <option value="作业">作业</option>
+                        <option value="考试复习">考试复习</option>
+                        <option value="预习">预习</option>
+                        <option value="项目">项目</option>
+                        <option value="笔记">笔记</option>
+                        <option value="其他">其他</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="taskSubject">科目</label>
+                    <select id="taskSubject">
+                        <option value="数学">数学</option>
+                        <option value="语文">语文</option>
+                        <option value="英语">英语</option>
+                        <option value="物理">物理</option>
+                        <option value="化学">化学</option>
+                        <option value="生物">生物</option>
+                        <option value="历史">历史</option>
+                        <option value="地理">地理</option>
+                        <option value="政治">政治</option>
+                        <option value="其他">其他</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">添加作业</button>
+            </form>
+        </div>
+
+        <div class="filter-section">
+            <button class="filter-btn active" data-filter="all">全部</button>
+            <button class="filter-btn" data-filter="pending">待完成</button>
+            <button class="filter-btn" data-filter="completed">已完成</button>
+            <button class="filter-btn" data-filter="overdue">已过期</button>
+        </div>
+
+        <div class="category-filter-section">
+            <button class="category-filter-btn active" data-category="all">全部</button>
+            <button class="category-filter-btn" data-category="作业">作业</button>
+            <button class="category-filter-btn" data-category="考试复习">考试复习</button>
+            <button class="category-filter-btn" data-category="预习">预习</button>
+            <button class="category-filter-btn" data-category="项目">项目</button>
+            <button class="category-filter-btn" data-category="笔记">笔记</button>
+        </div>
+
+        <div class="tasks-section">
+            <h2>作业列表</h2>
+            <div id="taskList" class="task-list"></div>
+            <div id="emptyState" class="empty-state">
+                <div class="empty-icon">📋</div>
+                <p>暂无作业，快添加一个吧！</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>编辑作业</h3>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <form id="editForm">
+                <input type="hidden" id="editTaskId">
+                <div class="form-group">
+                    <label for="editTaskTitle">作业标题</label>
+                    <input type="text" id="editTaskTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="editTaskDesc">作业描述</label>
+                    <textarea id="editTaskDesc"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="editTaskDate">截止日期</label>
+                    <input type="date" id="editTaskDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="editTaskCategory">分类</label>
+                    <select id="editTaskCategory">
+                        <option value="作业">作业</option>
+                        <option value="考试复习">考试复习</option>
+                        <option value="预习">预习</option>
+                        <option value="项目">项目</option>
+                        <option value="笔记">笔记</option>
+                        <option value="其他">其他</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="editTaskSubject">科目</label>
+                    <select id="editTaskSubject">
+                        <option value="数学">数学</option>
+                        <option value="语文">语文</option>
+                        <option value="英语">英语</option>
+                        <option value="物理">物理</option>
+                        <option value="化学">化学</option>
+                        <option value="生物">生物</option>
+                        <option value="历史">历史</option>
+                        <option value="地理">地理</option>
+                        <option value="政治">政治</option>
+                        <option value="其他">其他</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" id="cancelEdit">取消</button>
+                    <button type="submit" class="btn-primary">保存修改</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
